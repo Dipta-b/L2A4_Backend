@@ -32,9 +32,7 @@ const auth = (...roles: Role[]) => {
 
             })
 
-            console.log("SESSION USER 👉", session?.user);
 
-            console.log(session, "cookies", cookieStore.getAll())
             if (!session || !session.user || !session.user.emailVerified) {
                 return res.status(401).json({ message: 'Unauthorized' });
             }

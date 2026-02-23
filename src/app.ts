@@ -2,7 +2,8 @@ import express, { Application } from "express";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
 import cors from "cors";
-import { FoodRouter } from "./modules/food/food.router";
+import { MealRouter } from "./modules/meals/meal.router";
+import { CategoryRouter } from "./modules/categories/categories.router";
 
 const app: Application = express();
 
@@ -15,7 +16,11 @@ app.use(cors({
 }));
 
 app.all("/api/auth/*splat", toNodeHandler(auth));
-app.use("/meals", FoodRouter);
+
+app.use("/meals", MealRouter);
+
+app.use("/categories", CategoryRouter);
+
 const PORT = process.env.PORT || 3000;
 
 app.get("/", (_req, res) => {
